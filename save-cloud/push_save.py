@@ -6,7 +6,7 @@ import platform
 import datetime
 
 REPO_URL = "https://github.com/BIXPART/Save-cyberpunk2077.git"
-STEAM_APP_ID = "1091500"
+STEAM_APP_ID = "2499350060"
 GAME_NAME = "Cyberpunk 2077"
 REPO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Save-cyberpunk2077")
 
@@ -35,7 +35,10 @@ def get_save_path():
 def clone_or_update_repo():
     if os.path.isdir(REPO_DIR):
         print("[1/5] Repositorio ja existe. Atualizando...")
-        subprocess.run(["git", "-C", REPO_DIR, "pull"], check=True)
+        result = subprocess.run(["git", "-C", REPO_DIR, "pull"], capture_output=True, text=True)
+        if result.returncode != 0:
+            print("      Pull falhou. Tentando push para sincronizar...")
+            subprocess.run(["git", "-C", REPO_DIR, "push", "-u", "origin", "main"], check=True)
     else:
         print(f"[1/5] Clonando repositorio: {REPO_URL}")
         subprocess.run(["git", "clone", REPO_URL, REPO_DIR], check=True)

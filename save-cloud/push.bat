@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 set REPO_URL=https://github.com/BIXPART/Save-cyberpunk2077.git
-set STEAM_APP_ID=1091500
+set STEAM_APP_ID=2499350060
 set GAME_NAME=Cyberpunk 2077
 set SAVE_PATH=%USERPROFILE%\Saved Games\CD Projekt Red\%GAME_NAME%
 set REPO_DIR=%~dp0Save-cyberpunk2077

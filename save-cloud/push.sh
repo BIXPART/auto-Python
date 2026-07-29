@@ -1,7 +1,7 @@
 #!/bin/bash
 
 REPO_URL="https://github.com/BIXPART/Save-cyberpunk2077.git"
-STEAM_APP_ID="1091500"
+STEAM_APP_ID="2499350060"
 GAME_NAME="Cyberpunk 2077"
 REPO_DIR="$(dirname "$(readlink -f "$0")")/Save-cyberpunk2077"
 
@@ -42,7 +42,10 @@ echo ""
 
 if [ -d "$REPO_DIR" ]; then
     echo "[1/5] Repositorio ja existe. Atualizando..."
-    git -C "$REPO_DIR" pull
+    if ! git -C "$REPO_DIR" pull 2>/dev/null; then
+        echo "      Pull falhou. Tentando push para sincronizar..."
+        git -C "$REPO_DIR" push -u origin main
+    fi
 else
     echo "[1/5] Clonando repositorio: $REPO_URL"
     git clone "$REPO_URL" "$REPO_DIR"

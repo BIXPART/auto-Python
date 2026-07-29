@@ -1,7 +1,7 @@
 #!/bin/bash
 
 REPO_URL="https://github.com/BIXPART/Save-cyberpunk2077.git"
-STEAM_APP_ID="1091500"
+STEAM_APP_ID="2499350060"
 GAME_NAME="Cyberpunk 2077"
 
 get_save_path() {
